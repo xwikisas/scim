@@ -641,7 +641,7 @@ class ScimRestIT extends AbstractScimHttp
 
         // but succeeds with oidc enabled
         setOIDC(setup, true, "");
-        String group1Id = assertCreateGroupOK(setup, group1, scimAdmin());
+        String group1Id = assertCreateGroupOK(setup, group1, scimAdmin(), "2");
 
         // unless the group is already managed with SCIM
         postMethod = executePost(getScimGroupsEndpointURL(setup), scimAdmin(), group1);

@@ -511,9 +511,15 @@ abstract class AbstractScimHttp extends BaseSCIMRestIT
     protected String assertCreateGroupOK(TestUtils setup, JSONObject newGroup, XWikiUser scimAdmin)
         throws Exception
     {
+        return assertCreateGroupOK(setup, newGroup, scimAdmin, "1");
+    }
+
+    protected String assertCreateGroupOK(TestUtils setup, JSONObject newGroup, XWikiUser scimAdmin, String version)
+        throws Exception
+    {
         PostMethod postMethod = executePost(getScimGroupsEndpointURL(setup), scimAdmin, newGroup);
         assertOK(postMethod);
-        return assertGroupEqual(newGroup, postMethod, newGroup.getString("displayName"), "1");
+        return assertGroupEqual(newGroup, postMethod, newGroup.getString("displayName"), version);
     }
 
     protected void assertDeleteUserOK(TestUtils setup, String id, XWikiUser scimAdmin) throws Exception
