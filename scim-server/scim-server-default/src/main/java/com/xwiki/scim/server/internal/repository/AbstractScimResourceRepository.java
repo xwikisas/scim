@@ -81,6 +81,7 @@ import com.xwiki.scim.server.internal.ScimConfiguration;
 import com.xwiki.scim.server.internal.SCIMRestletJacksonContextResolver;
 import com.xwiki.scim.server.internal.resources.GroupsResourceImpl;
 import com.xwiki.scim.server.internal.resources.UsersResourceImpl;
+import org.xwiki.user.internal.document.DocumentUserReference;
 
 import static com.xwiki.scim.server.internal.Constants.SCIM_CODE_SPACE;
 import static com.xwiki.scim.server.internal.repository.ScimUserRepository.SELF_ID;
@@ -344,23 +345,31 @@ abstract class AbstractScimResourceRepository<T extends ScimResource> implements
      */
     protected String getScimClientId() throws ResourceException
     {
-        XWikiContext context = xcontextProvider.get();
-        DocumentReference userReference = context.getUserReference();
-        boolean found = false;
-        if (userReference != null) {
-            for (String user : conf.getScimUsers()) {
-                DocumentReference userRef = resolver.resolve(user, EntityType.DOCUMENT);
-                if (userReference.equals(userRef)) {
-                    found = true;
-                    break;
-                }
-            }
-        }
-        if (!found) {
+        DocumentReference userReference = getCheckedScimClientDocumentReference();
+        if (userReference == null) {
             throw new ResourceException(401, "You are not authorized to access this resource. "
                 + "Your user needs to be listed in the SCIM Configuration object.");
         }
         return userReference.getName();
+    }
+
+    private DocumentReference getCheckedScimClientDocumentReference()
+    {
+        XWikiContext context = xcontextProvider.get();
+        DocumentReference contextUserReference = context.getUserReference();
+
+        if (contextUserReference == null) {
+            return null;
+        }
+
+        for (String user : conf.getScimUsers()) {
+            DocumentReference userRef = resolver.resolve(user, EntityType.DOCUMENT);
+            if (contextUserReference.equals(userRef)) {
+                return contextUserReference;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -440,7 +449,7 @@ abstract class AbstractScimResourceRepository<T extends ScimResource> implements
                 throw new ResourceException(400, "The target user already exists");
             }
             XWikiDocument resourceDoc = createOrUpdate(scimResource, resource);
-            wiki.saveDocument(resourceDoc, "Created or updated from SCIM", context);
+            saveDocument(wiki, resourceDoc, context);
             if (!newDocRef.equals(oldDocRef) && wiki.exists(oldDocRef, context)) {
                 wiki.renameDocument(oldDocRef, newDocRef, false, List.of(), List.of(), context);
                 resource = new ScimRecord(
@@ -463,7 +472,14 @@ abstract class AbstractScimResourceRepository<T extends ScimResource> implements
         referenceObj.setStringValue(EXTERNAL_ID, scimResource.getExternalId());
         referenceObj.setStringValue(REFERENCE, localSerializer.serialize(r.resourceRef()));
         saveScimRepresentation(scimResource, referenceObj);
-        wiki.saveDocument(referenceDoc, context);
+        saveDocument(wiki, referenceDoc, context);
+    }
+
+    private void saveDocument(XWiki wiki, XWikiDocument d, XWikiContext context) throws XWikiException
+    {
+        DocumentReference clientUserReference = getCheckedScimClientDocumentReference();
+        d.setAuthor(new DocumentUserReference(clientUserReference, true));
+        wiki.saveDocument(d, "Created or updated from SCIM", context);
     }
 
     private void saveScimRepresentation(T scimResource, BaseObject scimResourceObj)
@@ -693,7 +709,7 @@ abstract class AbstractScimResourceRepository<T extends ScimResource> implements
             rightObj.setStringValue(USERS, XWIKI + '.' + scimClient);
             rightObj.setIntValue("allow", 1);
             rightObj.setStringValue("levels", "view");
-            wiki.saveDocument(webPreferenceDoc, context);
+            saveDocument(wiki, webPreferenceDoc, context);
         }
     }
 
