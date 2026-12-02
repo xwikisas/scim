@@ -42,13 +42,13 @@
   #set ($property = $class.get($name))
   #if ($action == 'edit' &amp;&amp; "$!property.getProperty('displayFormType').getValue()" == "checkbox")
     &lt;div&gt;
-      &lt;label for="${class.name}_0_${name}"&gt;{{/html}}$confDoc.display($name, $action){{html clean="false"}} $property.prettyName&lt;/label&gt;
-      &lt;p class="xHint"&gt;$property.hint&lt;/p&gt;
+      &lt;label for="${class.name}_0_${name}"&gt;{{/html}}$confDoc.display($name, $action){{html clean="false"}} $escapetool.xml($services.localization.render("SCIM.Code.ConfigurationClass_$name"))&lt;/label&gt;
+      &lt;p class="xHint"&gt;$escapetool.xml($property.hint)&lt;/p&gt;
     &lt;/div&gt;
   #else
     &lt;dt&gt;
-      &lt;label for="${class.name}_0_${name}"&gt;$property.prettyName&lt;/label&gt;
-      &lt;p class="xHint"&gt;$property.hint&lt;/p&gt;
+      &lt;label for="${class.name}_0_${name}"&gt;$escapetool.xml($services.localization.render("SCIM.Code.ConfigurationClass_$name"))&lt;/label&gt;
+      &lt;p class="xHint"&gt;$escapetool.xml($property.hint)&lt;/p&gt;
     &lt;/dt&gt;
     &lt;dd&gt;
       {{/html}}$confDoc.display($name, $action){{html clean="false"}}
@@ -68,14 +68,14 @@
 {{html clean="false"}}
 &lt;div class="xform"&gt;
     &lt;fieldset id="scim-fieldset-config-general"&gt;
-      &lt;legend&gt;General&lt;/legend&gt;
+      &lt;legend&gt;$escapetool.xml($services.localization.render("scim.configuration.general"))&lt;/legend&gt;
       &lt;dl&gt;
         #displayField('users')
         #displayField('advertisedAuthSchemes')
       &lt;/dl&gt;
     &lt;/fieldset&gt;
     &lt;fieldset id="scim-fieldset-config-userformatting"&gt;
-      &lt;legend&gt;User and Group Formatting&lt;/legend&gt;
+      &lt;legend&gt;$escapetool.xml($services.localization.render("scim.configuration.userformatting"))&lt;/legend&gt;
       &lt;dl&gt;
         #displayField('userNameFormat')
         #displayField('groupNameFormat')
@@ -85,7 +85,7 @@
       &lt;/dl&gt;
     &lt;/fieldset&gt;
     &lt;fieldset id="scim-fieldset-config-oidc"&gt;
-      &lt;legend&gt;OIDC&lt;/legend&gt;
+      &lt;legend&gt;$escapetool.xml($services.localization.render("scim.configuration.misc"))&lt;/legend&gt;
       #displayField('oidcEnabled')
       &lt;dl id="scim-settings-oidc"&gt;
         #displayField('oidcIssuer')
@@ -98,7 +98,7 @@
   #if (!$handledFields.contains($name))
     #if (!$miscStarted)
       &lt;fieldset id="scim-fieldset-config-other"&gt;
-        &lt;legend&gt;Miscellaneous&lt;/legend&gt;
+        &lt;legend&gt;$escapetool.xml($services.localization.render("scim.configuration.misc"))&lt;/legend&gt;
         &lt;dl&gt;
       #set ($miscStarted = true)
     #end

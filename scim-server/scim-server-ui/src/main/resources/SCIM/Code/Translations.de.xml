@@ -1,0 +1,63 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<!--
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU Lesser General Public License as
+ * published by the Free Software Foundation; either version 2.1 of
+ * the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
+ * 02110-1301 USA, or see the FSF site: http://www.fsf.org.
+-->
+
+<xwikidoc version="1.7" reference="SCIM.Code.Translations" locale="de">
+  <web>SCIM.Code</web>
+  <name>Translations</name>
+  <language>de</language>
+  <defaultLanguage>en</defaultLanguage>
+  <translation>1</translation>
+  <creator>xwiki:XWiki.Admin</creator>
+  <parent>SCIM.Code.WebHome</parent>
+  <author>xwiki:XWiki.Admin</author>
+  <contentAuthor>xwiki:XWiki.Admin</contentAuthor>
+  <version>1.1</version>
+  <title>Translations</title>
+  <comment/>
+  <minorEdit>false</minorEdit>
+  <syntaxId>plain/1.0</syntaxId>
+  <hidden>true</hidden>
+  <content>### Missing: scim.configuration.misc=Miscellaneous
+### Missing: scim.configuration.oidc=OIDC
+### Missing: scim.configuration.general=General
+### Missing: scim.configuration.userformatting=User and Group Formatting
+### Missing: SCIM.Code.ConfigurationClass_users=Users
+### Missing: SCIM.Code.ConfigurationClass_users_hint=Users allowed to use the SCIM REST endpoint, that the SCIM clients will use to authenticate to XWiki. One per client. Note: it is important that each SCIM client should have its own XWiki user, don't reuse the same user in several clients!
+### Missing: SCIM.Code.ConfigurationClass_advertisedAuthSchemes=Advertised Authentication Schemes
+### Missing: SCIM.Code.ConfigurationClass_advertisedAuthSchemes_hint=SCIM's ServiceProviderConfig endpoint advertises possible authentication schemes to SCIM Clients. This parameter lets you list which ones should be advertised. Note: you must ensure that these authentication schemes work on your XWiki instance for the users allowed to use the SCIM REST endpoint!
+### Missing: SCIM.Code.ConfigurationClass_oidcEnabled=Enable OIDC interoperability
+### Missing: SCIM.Code.ConfigurationClass_oidcEnabled_hint=When enabled, an OIDC user object will be added to users created from SCIM, and reconciliations with users created from OIDC will be attempted. Requires the OIDC Authenticator to be installed. Note: if enabled, the OIDC issuer and OIDC subject must be configured as well.
+### Missing: SCIM.Code.ConfigurationClass_usernameCleaningEnabled=Enable user and group name cleaning
+### Missing: SCIM.Code.ConfigurationClass_usernameCleaningEnabled_hint=When enabled, user and group names will be cleaned according to the forbidden pattern and replacement.
+### Missing: SCIM.Code.ConfigurationClass_forbiddenPattern=Forbidden Pattern (in user and group names)
+### Missing: SCIM.Code.ConfigurationClass_forbiddenPattern_hint=The pattern to use to detect forbidden characters when cleaning user and group names.
+### Missing: SCIM.Code.ConfigurationClass_forbiddenReplacement=Forbidden Replacement (in user and group names)
+### Missing: SCIM.Code.ConfigurationClass_forbiddenReplacement_hint=The replacement to use for forbidden characters when cleaning user and group names.
+### Missing: SCIM.Code.ConfigurationClass_groupNameFormat=Group name format
+### Missing: SCIM.Code.ConfigurationClass_groupNameFormat_hint=The format to use for the reference name of imported groups (available variables: externalId, displayName). Default: ${displayName.clean}.
+### Missing: SCIM.Code.ConfigurationClass_oidcIssuer=OIDC Issuer
+### Missing: SCIM.Code.ConfigurationClass_oidcIssuer_hint=The OIDC issuer field of the OIDC user object will be filled with this value.
+### Missing: SCIM.Code.ConfigurationClass_oidcSubject=OIDC Subject
+### Missing: SCIM.Code.ConfigurationClass_oidcSubject_hint=The OIDC subject field of the OIDC user object will be filled with this value (available variables: externalId, userName, userType, displayName, nickName, title, email, phone). Default: ${userName.clean}.
+### Missing: SCIM.Code.ConfigurationClass_userNameFormat=Username format
+### Missing: SCIM.Code.ConfigurationClass_userNameFormat_hint=The format to use for the reference name of imported users (available variables: externalId, userName, userType, displayName, nickName, title, email, phone). Default: ${userName.clean}.</content>
+</xwikidoc>
