@@ -49,5 +49,6 @@
   </properties>
   <modules>
     <module>scim-server</module>
+    <module>scim-xip</module>
   </modules>
 </project>
