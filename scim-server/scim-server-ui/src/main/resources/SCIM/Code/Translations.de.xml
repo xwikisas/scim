@@ -36,7 +36,8 @@
   <minorEdit>false</minorEdit>
   <syntaxId>plain/1.0</syntaxId>
   <hidden>true</hidden>
-  <content>### Missing: scim.configuration.misc=Miscellaneous
+  <content>scim.extension.name=SCIM
+### Missing: scim.configuration.misc=Miscellaneous
 ### Missing: scim.configuration.oidc=OIDC
 ### Missing: scim.configuration.general=General
 ### Missing: scim.configuration.userformatting=User and Group Formatting

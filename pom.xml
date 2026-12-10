@@ -46,6 +46,7 @@
   <properties>
     <xwiki.extension.category>application</xwiki.extension.category>
     <scimple.version>1.0.0-rc-4</scimple.version>
+    <licensing.version>1.33.1</licensing.version>
   </properties>
   <modules>
     <module>scim-server</module>

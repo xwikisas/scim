@@ -473,17 +473,25 @@
       <categoryIcon/>
     </property>
     <property>
-      <codeToExecute>{{html clean="false"}}
+      <codeToExecute>{{velocity}}
+#set ($okLicense = $services.licensing.licensor.hasLicensureForEntity(
+    $services.model.createDocumentReference('', ['SCIM', 'Code'], 'ConfigurationClass')))
+#if ($okLicense)
+
+{{html clean="false"}}
 &lt;form id="scim_SCIM.Code.Configuration" method="post" action="/xwiki/bin/save/SCIM/Code/Configuration" class="xform"&gt;
 {{/html}}
 
-{{velocity}}
   #set ($scimConfigurationDoc = $xwiki.getDocument('SCIM.Code.Configuration'))
+#end
 {{/velocity}}
 
 {{include reference="SCIM.Code.ConfigurationClassSheet"/}}
 
 {{velocity}}
+#if (!$okLicense)
+  #stop
+#end
 {{html clean="false"}}
 &lt;input type="hidden" id="SCIM.Code.Configuration_redirect" name="xredirect" value="$xwiki.getURL('XWiki.XWikiPreferences', 'admin', 'editor=globaladmin&amp;section=SCIM')" /&gt;
 &lt;input type="hidden" name="form_token" value="$services.csrf.token" /&gt;

@@ -36,7 +36,8 @@
   <minorEdit>false</minorEdit>
   <syntaxId>plain/1.0</syntaxId>
   <hidden>true</hidden>
-  <content>scim.configuration.misc=Autres
+  <content>scim.extension.name=SCIM
+scim.configuration.misc=Autres
 scim.configuration.oidc=OIDC
 scim.configuration.general=Général
 scim.configuration.userformatting=Formattage des utilisateurs et des groupes
